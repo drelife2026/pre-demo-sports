@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Drelife · Pre-owned Sports Ecosystem</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --a:#BEFF00;--bg:#fff;--s:#f7f7f5;--s2:#f0f0ee;
+  --b:#e8e8e6;--b2:#d8d8d6;--t:#0a0a0a;--m:#888;--m2:#aaa;--m3:#ccc;
+}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--b2)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:18px 52px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;gap:16px}
+nav.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--b)}
+.nlogo{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--t);flex-shrink:0}
+.ndot{width:6px;height:6px;background:var(--a);border-radius:50%;box-shadow:0 0 8px rgba(190,255,0,.6)}
+.npills{display:flex;gap:2px;flex:1;justify-content:center}
+.npill{font-size:11px;color:var(--m);padding:5px 13px;border-radius:99px;cursor:pointer;transition:all .2s;letter-spacing:.04em}
+.npill:hover{color:var(--t)}
+.lang-btn{display:flex;align-items:center;background:var(--s);border:1px solid var(--b);border-radius:8px;overflow:hidden;flex-shrink:0}
+.lang-opt{padding:6px 13px;font-size:11px;font-weight:500;cursor:pointer;color:var(--m);letter-spacing:.06em;transition:all .2s}
+.lang-opt.on{background:var(--t);color:#fff}
+
+/* PROGRESS + STEP */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:1000}
+.prog-fill{height:100%;background:var(--a);width:0%;transition:width .12s;box-shadow:0 0 8px rgba(190,255,0,.4)}
+.step-ind{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:900}
+.si{width:4px;height:4px;border-radius:50%;background:var(--m3);cursor:pointer;transition:all .3s}
+.si.on{background:var(--t);height:18px;border-radius:2px}
+
+/* SECTIONS */
+.snap{scroll-snap-align:start;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 52px;position:relative;overflow:hidden}
+.snap:nth-child(even){background:var(--s)}
+
+/* TYPE */
+.ey{font-size:10px;letter-spacing:.18em;color:var(--m);text-transform:uppercase;margin-bottom:14px}
+.h1{font-size:clamp(42px,6.5vw,84px);font-weight:300;letter-spacing:-.04em;line-height:1.02}
+.h2{font-size:clamp(28px,3.5vw,52px);font-weight:300;letter-spacing:-.03em;line-height:1.08}
+.lead{font-size:15px;color:var(--m);line-height:1.8;font-weight:300;max-width:380px}
+.ul{position:relative;display:inline-block}
+.ul::after{content:'';position:absolute;left:0;bottom:4px;right:0;height:3px;background:var(--a);border-radius:2px}
+.bgt{position:absolute;font-size:clamp(90px,16vw,240px);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(0,0,0,.04);pointer-events:none;user-select:none;letter-spacing:-.05em;white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* LAYOUT */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;width:100%;max-width:1080px}
+.flip{direction:rtl}.flip>*{direction:ltr}
+.col{display:flex;flex-direction:column;gap:18px}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:10px;padding:5px 12px;border-radius:99px;border:1px solid var(--b2);color:var(--m);letter-spacing:.05em}
+
+/* FADE */
+.fi{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.fi.v{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.16s}.d3{transition-delay:.25s}.d4{transition-delay:.34s}
+
+/* PHONE */
+.phone-outer{width:260px;background:#e8e8e6;border-radius:44px;padding:6px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 2px 8px rgba(0,0,0,.06),0 16px 48px rgba(0,0,0,.1),0 40px 80px rgba(0,0,0,.07);flex-shrink:0}
+.phone-inner{background:#fff;border-radius:40px;overflow:hidden;position:relative;border:1px solid var(--b)}
+.pdi{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:72px;height:20px;background:#d0d0ce;border-radius:10px;z-index:10}
+.psc{padding:46px 14px 20px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.psteps{display:flex;gap:4px;margin-bottom:2px}
+.pstep{flex:1;height:2px;border-radius:99px;background:var(--b)}
+.pstep.on{background:var(--t)}
+.pt{font-size:15px;font-weight:500;color:var(--t);letter-spacing:-.02em}
+.ps{font-size:10px;color:var(--m);margin-top:-4px}
+.pimg{border:1px dashed var(--b2);border-radius:10px;height:88px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:var(--s)}
+.pf{background:var(--s);border:1px solid var(--b);border-radius:9px;padding:8px 11px}
+.pfl{font-size:9px;color:var(--m2);margin-bottom:2px;letter-spacing:.04em}
+.pfv{font-size:11px;color:var(--t)}
+.pcr{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:12px;text-align:center}
+.pcrl{font-size:8px;color:var(--m);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.pcra{font-size:26px;font-weight:400;letter-spacing:-.03em;color:var(--t)}
+.pcrs{font-size:9px;color:var(--m2);margin-top:2px}
+.pbtn{background:var(--t);color:#fff;font-size:11px;font-weight:600;padding:12px;border-radius:10px;text-align:center;letter-spacing:.03em}
+.plabel{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:10px 12px}
+.plabel-t{font-size:9px;color:var(--m);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.plabel-c{font-size:9px;color:var(--m);letter-spacing:.12em;text-align:center}
+
+/* DASH */
+.dash{background:#fff;border:1px solid var(--b);border-radius:16px;overflow:hidden;width:100%;max-width:500px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.dash-top{padding:14px 20px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between}
+.dash-tt{font-size:13px;font-weight:500}
+.dbadge{font-size:10px;padding:3px 10px;border-radius:99px;font-weight:500;letter-spacing:.04em}
+.dbadge.new{background:rgba(190,255,0,.15);color:#5a7a00}
+.dbadge.ok{background:rgba(60,180,100,.1);color:#2a7a4a}
+.dbadge.pend{background:rgba(240,160,50,.1);color:#8a6020}
+.dash-cols{display:grid;grid-template-columns:2fr 1fr 1fr;padding:9px 20px;border-bottom:1px solid var(--b);background:var(--s)}
+.dcol{font-size:9px;color:var(--m2);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.drow{display:grid;grid-template-columns:2fr 1fr 1fr;padding:12px 20px;border-bottom:1px solid var(--b);align-items:center;cursor:pointer;transition:background .15s}
+.drow:last-child{border-bottom:none}
+.drow:hover{background:var(--s)}
+.drn{font-size:12px;color:var(--t)}
+.drm{font-size:10px;color:var(--m2);margin-top:2px}
+.drv{font-size:12px;color:var(--m)}
+
+/* VERIF */
+.verif{background:#fff;border:1px solid var(--b);border-radius:16px;overflow:hidden;width:100%;max-width:460px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.verif-top{padding:14px 20px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between}
+.verif-tt{font-size:12px;font-weight:500}
+.verif-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 20px;border-bottom:1px solid var(--b)}
+.verif-img{aspect-ratio:1;background:var(--s2);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.verif-body{padding:4px 20px 16px}
+.verif-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b)}
+.verif-row:last-child{border-bottom:none}
+.vl{font-size:12px;color:var(--m)}
+.vv{font-size:12px;color:var(--t);display:flex;align-items:center;gap:6px}
+.vok{width:16px;height:16px;border-radius:50%;background:rgba(60,180,100,.1);border:1px solid rgba(60,180,100,.25);display:flex;align-items:center;justify-content:center;font-size:8px;color:#3ab464}
+.vwarn{width:16px;height:16px;border-radius:50%;background:rgba(240,160,50,.1);border:1px solid rgba(240,160,50,.2);display:flex;align-items:center;justify-content:center;font-size:9px;color:#c8a030}
+
+/* VOUCHER */
+.vc{background:#fff;border:1px solid var(--b);box-shadow:0 4px 24px rgba(0,0,0,.06);border-radius:20px;padding:32px;text-align:center;width:100%;max-width:380px}
+.vbrand{font-size:10px;letter-spacing:.16em;color:var(--m2);text-transform:uppercase;margin-bottom:20px}
+.vpre{font-size:11px;color:var(--m);margin-bottom:10px}
+.vamt{font-size:60px;font-weight:300;letter-spacing:-.04em;color:var(--t)}
+.vlabel{font-size:11px;color:var(--m);margin-top:8px}
+.vcode{font-size:12px;font-weight:500;letter-spacing:.18em;color:var(--t);margin-top:16px;padding:10px 18px;background:var(--s);border-radius:8px;display:inline-block;border:1px solid var(--b)}
+
+/* CATALOG */
+.cat{background:#fff;border:1px solid var(--b);border-radius:16px;overflow:hidden;width:100%;max-width:460px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.cat-top{padding:14px 20px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between}
+.cat-brand{font-size:12px;font-weight:600;letter-spacing:.08em}
+.cat-sub{font-size:10px;color:var(--m2);margin-top:2px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b)}
+.ci{background:#fff;padding:14px;cursor:pointer;transition:background .15s}
+.ci:hover{background:var(--s)}
+.cimg{aspect-ratio:4/5;background:var(--s2);border-radius:10px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cbadge{position:absolute;top:7px;left:7px;font-size:8px;padding:3px 8px;border-radius:5px;background:rgba(190,255,0,.2);color:#5a7a00;font-weight:600;letter-spacing:.06em}
+.cname{font-size:11px;margin-bottom:3px}
+.cprice{font-size:14px;font-weight:500;letter-spacing:-.01em}
+.corig{font-size:10px;color:var(--m2);text-decoration:line-through;margin-left:5px}
+
+/* CIRCLE */
+.cw{position:relative;width:380px;height:380px;margin:0 auto 56px;flex-shrink:0}
+.cring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--b2)}
+.cring2{position:absolute;inset:28px;border-radius:50%;border:1px dashed var(--b)}
+.cctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;text-align:center}
+.ccby{font-size:9px;letter-spacing:.14em;color:var(--m3);text-transform:uppercase}
+.ccn{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.cciv{font-size:9px;letter-spacing:.1em;color:var(--m3);margin-top:2px}
+.cnode{position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:pointer}
+.cndot{width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--b2);margin:0 auto 5px;transition:all .3s}
+.cnode:hover .cndot{background:var(--a);border-color:rgba(190,255,0,.5);box-shadow:0 0 12px rgba(190,255,0,.3)}
+.cnl{font-size:9px;color:var(--m);letter-spacing:.1em;white-space:nowrap;transition:color .3s}
+.cnode:hover .cnl{color:var(--t)}
+
+/* EP CHIPS */
+.ep-chip{background:#fff;border:1px solid var(--b);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.ep-icon{width:26px;height:26px;border-radius:7px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--m);flex-shrink:0}
+.ep-from{font-size:10px;color:var(--m)}
+.ep-subj{font-size:12px;color:var(--t)}
+
+/* LANDING MOCK */
+.lm{background:#fff;border:1px solid var(--b);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.lm-bar{padding:10px 16px;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:8px;background:var(--s)}
+.lm-dot{width:8px;height:8px;border-radius:50%;background:var(--b2)}
+.lm-url{flex:1;background:var(--bg);border:1px solid var(--b);border-radius:5px;padding:4px 10px;font-size:9px;color:var(--m)}
+
+/* SPLIT */
+.sbtn{flex:1;padding:13px 16px;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--b);background:#fff;color:var(--t);transition:all .2s}
+.sbtn.sell{background:var(--t);color:#fff;border-color:var(--t)}
+
+/* INFO BAR */
+.ibar{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.idot{width:7px;height:7px;border-radius:50%;background:#3ab464;flex-shrink:0}
+
+/* STEP ROW */
+.srow{display:flex;align-items:center;gap:14px}
+.snum{width:22px;height:22px;border-radius:50%;border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--m);flex-shrink:0;font-weight:500}
+
+/* BARCODE */
+.bcode{display:flex;gap:2px;align-items:flex-end;margin:6px 0 5px}
+.bc{background:var(--t);border-radius:1px}
+
+/* ANIMATIONS */
+@keyframes pul{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes pul2{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(58,180,100,.3)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(58,180,100,0)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  .npills{display:none}
+  .snap{padding:80px 20px}
+  .row{grid-template-columns:1fr;gap:48px}
+  .flip{direction:ltr}
+  .step-ind{display:none}
+  .cw{width:280px;height:280px}
+  .phone-outer{width:min(260px,80vw)}
+}
+</style>
+</head>
+<body>
+
+<div class="prog"><div class="prog-fill" id="pf"></div></div>
+
+<nav id="nav">
+  <div class="nlogo"><div class="ndot"></div>DRELIFE</div>
+  <div class="npills" id="npills"></div>
+  <div class="lang-btn">
+    <div class="lang-opt" id="btn-en" onclick="setLang('en')">EN</div>
+    <div class="lang-opt on" id="btn-es" onclick="setLang('es')">ES</div>
+  </div>
+</nav>
+
+<div class="step-ind" id="sind"></div>
+
+<!-- SECTION PLACEHOLDERS -->
+<div id="s0" class="snap"></div>
+<div id="s1" class="snap"></div>
+<div id="s2" class="snap"></div>
+<div id="s3" class="snap"></div>
+<div id="s4" class="snap"></div>
+<div id="s5" class="snap"></div>
+<div id="s6" class="snap"></div>
+<div id="s7" class="snap"></div>
+<div id="s8" class="snap"></div>
+<div id="s9" class="snap"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const D={
+  en:{
+    nav:['Discovery','Journey','Operations','Catalogue'],
+    s0:{ey:'Pre-owned ecosystem · White-label',h:'A new ecosystem<br>for brands ready<br>to own their next',hu:'business unit.',sub:'The complete pre-owned cycle for your club, from discovery to repurchase. No proprietary technology. No new operations team.',cta:'DISCOVER THE FLOW'},
+    s1:{ey:'01 · Discovery',h:'Touchpoints where<br>fans find<br>the programme.',sub:'The programme lives where your fans already are. No interruptions — just the right moment, the right channel.',tags:['Post-purchase email','Social media','Club website','Stadium QR'],chips:[['@','Email','Post-purchase'],['ig','Social','Campaign'],['qr','QR','Stadium / store'],['web','Web','Banner / CTA']],conv:'CONVERGE AT',land:'Programme landing',url:'yourclub.com/pre-owned'},
+    s2:{ey:'02 · Programme landing',h:'Two paths.<br>One ecosystem.',sub:'The landing explains the programme in a very clear way and presents two access points: sell a kit or buy a verified one.',sell:'Sell',buy:'Buy',vc:'View catalogue',url:'yourclub.com/pre-owned',hero:'Give your kit<br>a second life.',hsub:'Get store credit for your used kits and merchandise. 3-minute process from your phone.',steps:[['1','Select<br>item'],['2','Declare<br>condition'],['3','Receive<br>valuation'],['4','Credit for<br>new purchase']],stats:[['<3\'','PROCESS'],['100%','ONLINE'],['0€','FAN COST']]},
+    s3:{ey:'03 · Customer journey · Sell',h:'Three minutes.<br>Zero friction.',sub:'The fan selects the item, uploads guided photos, identifies themselves and submits the request.',steps:['Select or describe the item','Upload guided photos','Identify and submit the request.'],ibar:'Status visible at all times · Automatic email updates',ph:{t:'Your item',s:'Step 2 of 4 · Photos',il:'FRONT · BACK · BADGE',fields:[['ITEM','Home Kit 2023/24'],['CONDITION','Very good condition'],['SIZE','L · Adult']],cr:['Estimated credit','38 €','valid 12 months · club store'],btn:'Submit request →'}},
+    s4:{ey:'04 · Dashboard · Initial validation',h:'The club receives.<br>Reviews. Decides.',sub:'The request appears automatically in the dashboard. The team reviews and issues an initial valuation.',tags:['Real time','Automatic pre-validation','Initial valuation'],dash:{t:'Requests · Today',b:'3 new',cols:['Item','Status','Credit'],rows:[['Home Kit 2023/24','James W. · 2 min ago','New','new','38 €'],['Away Kit + shorts','Sofia R. · 20 min ago','Validated','ok','52 €'],['Training jacket','Lucas M. · 1h ago','In review','pend','29 €'],['Limited edition kit','Emma T. · 3h ago','Validated','ok','95 €']]}},
+    s5:{ey:'05 · Logistics · Automated',h:'Accepted.<br>The label<br>generates itself.',sub:'The fan accepts the valuation, fills in the address and chooses the shipping method. The system generates the label automatically.',tags:['Home pickup','Drop-off point','In-store drop'],ph:{t:'Valuation accepted',s:'Complete pickup details',cr:['Confirmed credit','38 €','valid 12 months'],fields:[['PICKUP ADDRESS','14 Highbury Ave, London'],['SHIPPING METHOD','Home pickup']],lbl:['Shipping label','DRL-2024-0847-GB']}},
+    s6:{ey:'06 · Logistics centre · Verification',h:'Arrives.<br>Gets verified.<br>Gets compared.',sub:'The actual condition is checked against the description. Physical inspection, authentication if applicable and reconditioning for resale.',tags:['Physical inspection','Authentication','Reconditioning for resale'],vf:{t:'Physical verification · DRL-0847',b:'In process',rows:[['Declared condition','Very good','ok'],['Actual condition','Very good','ok'],['Authenticity','Verified','ok'],['Reconditioning','Basic cleaning','warn']],fin:['Final credit','38.00 €']}},
+    s7:{ey:'07 · Approval · Voucher',h:'Approved.<br>Credit<br>is generated.',sub:'The club approves from the dashboard. A voucher is automatically generated that the fan uses on their next purchase.',tags:['Store credit','Direct payment',"Fan's choice"],ibar:'Fan receives instant email notification',v:['CLUB · Pre-owned','Your credit is ready','38 €','Store credit · Valid 12 months','PREOWN-B3K7-2024']},
+    s8:{ey:'08 · Recovered items · Catalogue',h:'The item returns.<br>To your store.',hu:'Under your name.',sub:"Validated items are published in your club's pre-owned catalogue. A new revenue stream. The cycle closes.",tags:['Your store','Your price','100% white-label'],cat:{brand:'CLUB · Pre-owned',sub:'Verified and reconditioned items',count:'31 available',items:[['Home Kit 2023/24','42 €','90 €','Verified'],['Away Kit + shorts','55 €','110 €','Verified'],['Training jacket','32 €','75 €','New'],['Limited edition kit','115 €','180 €','Verified']]}},
+    s9:{h:'The complete cycle.',hu:'Under your name.',sub:'Seven connected stages. Your fan only sees your club. Your team only manages results.',nodes:['DISCOVERY','LANDING','JOURNEY','VALIDATION','VERIFICATION','VOUCHER','CATALOGUE'],back:'Back to start'}
+  },
+  es:{
+    nav:['Descubrimiento','Journey','Operativa','Catálogo'],
+    s0:{ey:'Ecosistema pre-owned · White-label',h:'A new ecosystem<br>for brands ready<br>to own their next',hu:'business unit.',sub:'El ciclo completo de pre-owned para tu club, desde el descubrimiento hasta la recompra. Sin tecnología propia. Sin nuevo equipo de operaciones.',cta:'DESCUBRIR EL FLUJO'},
+    s1:{ey:'01 · Descubrimiento',h:'Puntos donde<br>el fan encuentra<br>el programa.',sub:'El programa está presente en los canales donde tu fan ya está. Sin interrupciones, en el momento adecuado.',tags:['Email post-compra','Redes sociales','Web del club','QR en estadio'],chips:[['@','Email','Post-compra'],['ig','Social','Campaña'],['qr','QR','Estadio / tienda'],['web','Web','Banner / CTA']],conv:'CONVERGEN EN',land:'Landing del programa',url:'tuclub.com/pre-owned'},
+    s2:{ey:'02 · Landing del programa',h:'Dos caminos.<br>Un ecosistema.',sub:'La landing explica el programa de forma muy clara y presenta dos accesos: vender una prenda o comprar una verificada.',sell:'Vender',buy:'Comprar',vc:'Ver catálogo',url:'tuclub.com/pre-owned',hero:'Dale una segunda vida<br>a tu camiseta.',hsub:'Recibe crédito en tienda por tus camisetas y merchandising. Proceso de 3 minutos desde tu móvil.',steps:[['1','Selecciona<br>prenda'],['2','Indica<br>su estado'],['3','Recibe<br>tasación'],['4','Crédito para<br>nueva compra']],stats:[['<3\'','PROCESO'],['100%','ONLINE'],['0€','COSTE FAN']]},
+    s3:{ey:'03 · Customer journey · Vender',h:'Tres minutos.<br>Sin fricción.',sub:'El fan selecciona la prenda, sube fotos guiadas, se identifica y envía la solicitud.',steps:['Selecciona o describe la prenda','Sube fotos guiadas por el sistema','Se identifica y envía la solicitud.'],ibar:'Estado visible en todo momento · Actualizaciones automáticas por email',ph:{t:'Tu prenda',s:'Paso 2 de 4 · Fotos',il:'FRONTAL · TRASERA · DORSAL',fields:[['PRENDA','Camiseta titular 23/24'],['ESTADO','Muy buen estado'],['TALLA','L · Adulto']],cr:['Crédito estimado','38 €','válido 12 meses · tienda del club'],btn:'Enviar solicitud →'}},
+    s4:{ey:'04 · Dashboard · Validación inicial',h:'El club recibe.<br>Revisa. Decide.',sub:'La solicitud aparece automáticamente en el dashboard. El equipo revisa y emite una primera tasación.',tags:['Tiempo real','Prevalidación automática','Tasación inicial'],dash:{t:'Solicitudes · Hoy',b:'3 nuevas',cols:['Prenda','Estado','Crédito'],rows:[['Camiseta titular 23/24','Carlos M. · hace 2 min','Nueva','new','38 €'],['Camiseta visitante + pantalón','Sara R. · hace 20 min','Validada','ok','52 €'],['Chaqueta de entrenamiento','Luis M. · hace 1h','En revisión','pend','29 €'],['Camiseta edición limitada','Ana T. · hace 3h','Validada','ok','95 €']]}},
+    s5:{ey:'05 · Logística · Automatizada',h:'Acepta.<br>La etiqueta<br>se genera sola.',sub:'El fan acepta la tasación, completa la dirección y elige el método de envío. El sistema genera la etiqueta automáticamente.',tags:['Pickup domicilio','Drop-off punto','Entrega en tienda'],ph:{t:'Tasación aceptada',s:'Completa los datos de recogida',cr:['Crédito confirmado','38 €','válido 12 meses'],fields:[['DIRECCIÓN DE RECOGIDA','C/ Goya 14, Madrid'],['MÉTODO DE ENVÍO','Pickup en domicilio']],lbl:['Etiqueta de envío','DRL-2024-0847-ES']}},
+    s6:{ey:'06 · Centro logístico · Verificación',h:'Llega.<br>Se verifica.<br>Se compara.',sub:'Se comprueba que el estado real coincide con la descripción. Inspección física, autenticación si aplica y reacondicionamiento para la reventa.',tags:['Inspección física','Autenticación','Reacondicionamiento para la reventa'],vf:{t:'Verificación física · DRL-0847',b:'En proceso',rows:[['Estado declarado','Muy buen estado','ok'],['Estado real','Muy buen estado','ok'],['Autenticidad','Verificada','ok'],['Reacondicionamiento','Limpieza básica','warn']],fin:['Crédito final','38,00 €']}},
+    s7:{ey:'07 · Aprobación · Voucher',h:'Aprobado.<br>Se genera<br>el crédito.',sub:'El club aprueba desde el dashboard. Se genera automáticamente un voucher que el fan usa en su próxima compra.',tags:['Crédito en tienda','Pago directo','A elección del fan'],ibar:'El fan recibe notificación inmediata por email',v:['CLUB · Pre-owned','Tu crédito está listo','38 €','Crédito en tienda · Válido 12 meses','PREOWN-B3K7-2024']},
+    s8:{ey:'08 · Recuperaciones · Catálogo',h:'La prenda vuelve.<br>A tu tienda.',hu:'Bajo tu nombre.',sub:'Las prendas validadas se publican en el catálogo pre-owned de tu club. Nueva fuente de ingresos. El ciclo se cierra.',tags:['Tu tienda','Tu precio','100% white-label'],cat:{brand:'CLUB · Pre-owned',sub:'Prendas verificadas y reacondicionadas',count:'31 disponibles',items:[['Camiseta titular 23/24','42 €','90 €','Verificado'],['Camiseta visitante + pantalón','55 €','110 €','Verificado'],['Chaqueta entrenamiento','32 €','75 €','Nuevo'],['Camiseta edición limitada','115 €','180 €','Verificado']]}},
+    s9:{h:'El ciclo completo.',hu:'Bajo tu nombre.',sub:'Siete etapas conectadas. Tu fan solo ve tu club. Tu equipo solo gestiona resultados.',nodes:['DESCUBRIMIENTO','LANDING','JOURNEY','VALIDACIÓN','VERIFICACIÓN','VOUCHER','CATÁLOGO'],back:'Volver al inicio'}
+  }
+};
+
+// ── SVG ───────────────────────────────────────────────
+const sPhoto=`<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+const sPhotoSm=`<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+const svgs=[
+  `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>`
+];
+const bcode=`<div class="bcode"><div class="bc" style="width:2px;height:22px"></div><div class="bc" style="width:3px;height:16px"></div><div class="bc" style="width:1px;height:22px"></div><div class="bc" style="width:4px;height:14px"></div><div class="bc" style="width:2px;height:22px"></div><div class="bc" style="width:1px;height:18px"></div><div class="bc" style="width:3px;height:22px"></div><div class="bc" style="width:2px;height:14px"></div><div class="bc" style="width:1px;height:22px"></div><div class="bc" style="width:4px;height:16px"></div><div class="bc" style="width:2px;height:22px"></div><div class="bc" style="width:1px;height:18px"></div><div class="bc" style="width:3px;height:22px"></div><div class="bc" style="width:2px;height:14px"></div><div class="bc" style="width:1px;height:22px"></div><div class="bc" style="width:2px;height:20px"></div><div class="bc" style="width:4px;height:22px"></div></div>`;
+
+// ── STATE ─────────────────────────────────────────────
+let lang='es', cur=0, badgeTimer=null;
+const SNAPS=document.querySelectorAll('.snap');
+
+// ── RENDER ────────────────────────────────────────────
+function render(){
+  const t=D[lang];
+
+  // Nav
+  document.getElementById('npills').innerHTML=t.nav.map((l,i)=>`<div class="npill" onclick="goS(${i+1})">${l}</div>`).join('');
+  document.getElementById('btn-en').className='lang-opt'+(lang==='en'?' on':'');
+  document.getElementById('btn-es').className='lang-opt'+(lang==='es'?' on':'');
+
+  // S0 HERO
+  document.getElementById('s0').innerHTML=`
+    <div class="bgt">CIRCULAR</div>
+    <div style="text-align:center;max-width:820px;position:relative;z-index:1">
+      <div class="ey fi">${t.s0.ey}</div>
+      <h1 class="h1 fi d1" style="margin-bottom:20px">${t.s0.h}<br><span class="ul">${t.s0.hu}</span></h1>
+      <p class="lead fi d2" style="margin:0 auto 44px;text-align:center;max-width:400px">${t.s0.sub}</p>
+      <div class="fi d3" style="display:inline-flex;align-items:center;gap:10px;cursor:pointer" onclick="goS(1)">
+        <div style="width:32px;height:1px;background:var(--m3)"></div>
+        <span style="font-size:10px;letter-spacing:.14em;color:var(--m)">${t.s0.cta}</span>
+        <div style="width:32px;height:1px;background:var(--m3)"></div>
+      </div>
+    </div>`;
+
+  // S1 DISCOVERY
+  document.getElementById('s1').innerHTML=`
+    <div class="row">
+      <div class="col">
+        <div class="ey fi">${t.s1.ey}</div>
+        <h2 class="h2 fi d1">${t.s1.h}</h2>
+        <p class="lead fi d2">${t.s1.sub}</p>
+        <div class="tags fi d3">${t.s1.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px" class="fi d1">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${t.s1.chips.map(([ic,fr,sj])=>`<div class="ep-chip"><div class="ep-icon">${ic}</div><div><div class="ep-from">${fr}</div><div class="ep-subj">${sj}</div></div></div>`).join('')}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0 2px">
+          <div style="flex:1;height:1px;background:var(--b)"></div>
+          <div style="font-size:9px;color:var(--m2);letter-spacing:.1em">${t.s1.conv}</div>
+          <div style="flex:1;height:1px;background:var(--b)"></div>
+        </div>
+        <div style="background:var(--t);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:9px;letter-spacing:.12em;color:rgba(190,255,0,.7);text-transform:uppercase;margin-bottom:4px">${t.s1.land}</div>
+            <div style="font-size:14px;font-weight:400;color:#fff;letter-spacing:-.01em">${t.s1.url}</div>
+          </div>
+          <div style="font-size:16px;color:var(--a)">→</div>
+        </div>
+      </div>
+    </div>`;
+
+  // S2 LANDING
+  document.getElementById('s2').innerHTML=`
+    <div class="row flip">
+      <div class="col">
+        <div class="ey fi">${t.s2.ey}</div>
+        <h2 class="h2 fi d1">${t.s2.h}</h2>
+        <p class="lead fi d2">${t.s2.sub}</p>
+        <div style="display:flex;gap:10px;margin-top:4px" class="fi d3">
+          <button class="sbtn sell">${t.s2.sell} <span>→</span></button>
+          <button class="sbtn">${t.s2.buy} <span style="opacity:.4">→</span></button>
+        </div>
+      </div>
+      <div class="fi d1">
+        <div class="lm">
+          <div class="lm-bar">
+            <div style="display:flex;gap:5px"><div class="lm-dot"></div><div class="lm-dot"></div><div class="lm-dot"></div></div>
+            <div class="lm-url">${t.s2.url}</div>
+          </div>
+          <div style="padding:28px 24px;border-bottom:1px solid var(--b)">
+            <div style="font-size:9px;letter-spacing:.12em;color:var(--m);text-transform:uppercase;margin-bottom:10px">${t.s2.ey.split('·')[1]?.trim()||''}</div>
+            <div style="font-size:22px;font-weight:300;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px">${t.s2.hero}</div>
+            <div style="font-size:11px;color:var(--m);line-height:1.6;margin-bottom:16px;max-width:280px">${t.s2.hsub}</div>
+            <div style="display:flex;gap:8px">
+              <div style="padding:8px 16px;background:var(--t);color:#fff;font-size:11px;font-weight:600;border-radius:7px">${t.s2.sell} →</div>
+              <div style="padding:8px 16px;border:1px solid var(--b2);color:var(--m);font-size:11px;border-radius:7px">${t.s2.vc}</div>
+            </div>
+          </div>
+          <div style="padding:16px 24px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;border-bottom:1px solid var(--b)">
+            ${t.s2.steps.map(([n,l])=>`<div style="text-align:center"><div style="font-size:14px;font-weight:500;margin-bottom:4px">${n}</div><div style="font-size:9px;color:var(--m);line-height:1.4">${l}</div></div>`).join('')}
+          </div>
+          <div style="padding:14px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+            ${t.s2.stats.map(([v,l])=>`<div style="text-align:center"><div style="font-size:18px;font-weight:300;letter-spacing:-.02em">${v}</div><div style="font-size:9px;color:var(--m);margin-top:2px;letter-spacing:.04em">${l}</div></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // S3 JOURNEY
+  document.getElementById('s3').innerHTML=`
+    <div class="row">
+      <div class="col">
+        <div class="ey fi">${t.s3.ey}</div>
+        <h2 class="h2 fi d1">${t.s3.h}</h2>
+        <p class="lead fi d2">${t.s3.sub}</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px" class="fi d3">
+          ${t.s3.steps.map((s,i)=>`<div class="srow"><div class="snum">${i+1}</div><div style="font-size:13px;color:var(--m)">${s}</div></div>`).join('')}
+        </div>
+        <div class="ibar fi d4" style="margin-top:8px"><div class="idot"></div><div style="font-size:11px;color:var(--m)">${t.s3.ibar}</div></div>
+      </div>
+      <div class="fi d1" style="display:flex;justify-content:center">
+        <div class="phone-outer">
+          <div class="phone-inner">
+            <div class="pdi"></div>
+            <div class="psc">
+              <div class="psteps"><div class="pstep on"></div><div class="pstep on"></div><div class="pstep"></div><div class="pstep"></div></div>
+              <div class="pt">${t.s3.ph.t}</div><div class="ps">${t.s3.ph.s}</div>
+              <div class="pimg">${sPhoto}<div style="font-size:9px;color:var(--m2);letter-spacing:.06em">${t.s3.ph.il}</div></div>
+              ${t.s3.ph.fields.map(([l,v])=>`<div class="pf"><div class="pfl">${l}</div><div class="pfv">${v}</div></div>`).join('')}
+              <div class="pcr"><div class="pcrl">${t.s3.ph.cr[0]}</div><div class="pcra">${t.s3.ph.cr[1]}</div><div class="pcrs">${t.s3.ph.cr[2]}</div></div>
+              <div class="pbtn">${t.s3.ph.btn}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // S4 DASHBOARD
+  document.getElementById('s4').innerHTML=`
+    <div class="row flip">
+      <div class="col">
+        <div class="ey fi">${t.s4.ey}</div>
+        <h2 class="h2 fi d1">${t.s4.h}</h2>
+        <p class="lead fi d2">${t.s4.sub}</p>
+        <div class="tags fi d3">${t.s4.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      </div>
+      <div class="fi d1">
+        <div class="dash">
+          <div class="dash-top"><div class="dash-tt">${t.s4.dash.t}</div><span class="dbadge new">${t.s4.dash.b}</span></div>
+          <div class="dash-cols">${t.s4.dash.cols.map(c=>`<div class="dcol">${c}</div>`).join('')}</div>
+          ${t.s4.dash.rows.map((r,i)=>`<div class="drow"><div><div class="drn">${r[0]}</div><div class="drm">${r[1]}</div></div><div><span class="dbadge ${r[3]}"${i===0?' id="rb"':''}>${r[2]}</span></div><div class="drv">${r[4]}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+
+  // S5 LOGISTICS
+  document.getElementById('s5').innerHTML=`
+    <div class="row">
+      <div class="col">
+        <div class="ey fi">${t.s5.ey}</div>
+        <h2 class="h2 fi d1">${t.s5.h}</h2>
+        <p class="lead fi d2">${t.s5.sub}</p>
+        <div class="tags fi d3">${t.s5.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      </div>
+      <div class="fi d1" style="display:flex;justify-content:center">
+        <div class="phone-outer">
+          <div class="phone-inner">
+            <div class="pdi"></div>
+            <div class="psc" style="min-height:500px">
+              <div class="psteps"><div class="pstep on"></div><div class="pstep on"></div><div class="pstep on"></div><div class="pstep on"></div></div>
+              <div class="pt">${t.s5.ph.t}</div><div class="ps">${t.s5.ph.s}</div>
+              <div class="pcr"><div class="pcrl">${t.s5.ph.cr[0]}</div><div class="pcra">${t.s5.ph.cr[1]}</div><div class="pcrs">${t.s5.ph.cr[2]}</div></div>
+              ${t.s5.ph.fields.map(([l,v])=>`<div class="pf"><div class="pfl">${l}</div><div class="pfv">${v}</div></div>`).join('')}
+              <div class="plabel"><div class="plabel-t">${t.s5.ph.lbl[0]}</div>${bcode}<div class="plabel-c">${t.s5.ph.lbl[1]}</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // S6 VERIFICATION
+  document.getElementById('s6').innerHTML=`
+    <div class="row flip">
+      <div class="col">
+        <div class="ey fi">${t.s6.ey}</div>
+        <h2 class="h2 fi d1">${t.s6.h}</h2>
+        <p class="lead fi d2">${t.s6.sub}</p>
+        <div class="tags fi d3">${t.s6.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      </div>
+      <div class="fi d1">
+        <div class="verif">
+          <div class="verif-top"><div class="verif-tt">${t.s6.vf.t}</div><span class="dbadge ok">${t.s6.vf.b}</span></div>
+          <div class="verif-imgs">${[0,1,2].map(()=>`<div class="verif-img">${sPhotoSm}</div>`).join('')}</div>
+          <div class="verif-body">
+            ${t.s6.vf.rows.map(([l,v,s])=>`<div class="verif-row"><div class="vl">${l}</div><div class="vv">${v}<div class="${s==='ok'?'vok':'vwarn'}">${s==='ok'?'✓':'!'}</div></div></div>`).join('')}
+            <div class="verif-row" style="border-bottom:none"><div class="vl">${t.s6.vf.fin[0]}</div><div style="font-size:15px;font-weight:500">${t.s6.vf.fin[1]}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // S7 VOUCHER
+  document.getElementById('s7').innerHTML=`
+    <div class="row">
+      <div class="col">
+        <div class="ey fi">${t.s7.ey}</div>
+        <h2 class="h2 fi d1">${t.s7.h}</h2>
+        <p class="lead fi d2">${t.s7.sub}</p>
+        <div class="tags fi d3">${t.s7.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+        <div class="ibar fi d4" style="margin-top:8px"><div class="idot" style="animation:pul2 2s infinite"></div><div style="font-size:11px;color:var(--m)">${t.s7.ibar}</div></div>
+      </div>
+      <div class="fi d1" style="display:flex;justify-content:center">
+        <div class="vc">
+          <div class="vbrand">${t.s7.v[0]}</div>
+          <div class="vpre">${t.s7.v[1]}</div>
+          <div class="vamt">${t.s7.v[2]}</div>
+          <div class="vlabel">${t.s7.v[3]}</div>
+          <div class="vcode">${t.s7.v[4]}</div>
+        </div>
+      </div>
+    </div>`;
+
+  // S8 CATALOGUE
+  document.getElementById('s8').innerHTML=`
+    <div class="row flip">
+      <div class="col">
+        <div class="ey fi">${t.s8.ey}</div>
+        <h2 class="h2 fi d1">${t.s8.h}<br><span class="ul">${t.s8.hu}</span></h2>
+        <p class="lead fi d2">${t.s8.sub}</p>
+        <div class="tags fi d3">${t.s8.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      </div>
+      <div class="fi d1">
+        <div class="cat">
+          <div class="cat-top">
+            <div><div class="cat-brand">${t.s8.cat.brand}</div><div class="cat-sub">${t.s8.cat.sub}</div></div>
+            <div style="font-size:10px;color:var(--m2)">${t.s8.cat.count}</div>
+          </div>
+          <div class="cat-grid">
+            ${t.s8.cat.items.map(([n,p,o,b],i)=>`<div class="ci"><div class="cimg"><div class="cbadge">${b}</div>${svgs[i]}</div><div class="cname">${n}</div><div><span class="cprice">${p}</span><span class="corig">${o}</span></div></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // S9 CIRCLE
+  const nodes=t.s9.nodes;
+  const pos=[['6%','50%'],['25%','96%'],['68%','96%'],['94%','50%'],['68%','4%'],['46%','2%'],['25%','4%']];
+  document.getElementById('s9').innerHTML=`
+    <div style="text-align:center;position:relative;z-index:1">
+      <div class="bgt" style="font-size:clamp(70px,11vw,170px)">DRELIFE</div>
+      <div class="cw fi">
+        <div class="cring"></div><div class="cring2"></div>
+        <div class="cctr"><div class="ccby">powered by</div><div class="ccn">DRELIFE</div><div class="cciv">invisible · white-label</div></div>
+        ${nodes.map((n,i)=>`<div class="cnode" style="top:${pos[i][0]};left:${pos[i][1]}"><div class="cndot"></div><div class="cnl">${n}</div></div>`).join('')}
+      </div>
+      <h2 class="h2 fi d1" style="margin-bottom:12px">${t.s9.h}<br><span class="ul">${t.s9.hu}</span></h2>
+      <p class="lead fi d2" style="text-align:center;margin:0 auto 36px;max-width:360px">${t.s9.sub}</p>
+      <div class="fi d3" style="display:flex;gap:12px;justify-content:center">
+        <button onclick="goS(0)" style="padding:12px 24px;background:transparent;border:1px solid var(--b2);border-radius:8px;color:var(--m);font-size:12px;cursor:pointer;font-family:inherit">${t.s9.back}</button>
+      </div>
+    </div>`;
+
+  // Re-init observers & badge
+  initObs();
+  startBadge();
+  setTimeout(()=>document.querySelectorAll('#s0 .fi').forEach(el=>el.classList.add('v')),80);
+}
+
+// ── OBSERVERS ─────────────────────────────────────────
+let sObs=null, fObs=null;
+function initObs(){
+  if(sObs)sObs.disconnect();
+  if(fObs)fObs.disconnect();
+
+  // Rebuild step indicator
+  const sind=document.getElementById('sind');
+  sind.innerHTML='';
+  SNAPS.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='si'+(i===0?' on':'');
+    d.onclick=()=>goS(i);
+    sind.appendChild(d);
+  });
+
+  sObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const i=[...SNAPS].indexOf(e.target);
+        cur=i;
+        document.querySelectorAll('.si').forEach((s,j)=>s.classList.toggle('on',j===i));
+        document.getElementById('pf').style.width=((i/(SNAPS.length-1))*100)+'%';
+      }
+    });
+  },{threshold:.5});
+
+  fObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v');});
+  },{threshold:.1});
+
+  SNAPS.forEach(s=>sObs.observe(s));
+  document.querySelectorAll('.fi').forEach(el=>fObs.observe(el));
+}
+
+function goS(i){
+  i=Math.max(0,Math.min(SNAPS.length-1,i));
+  SNAPS[i].scrollIntoView({behavior:'smooth'});
+}
+
+// ── BADGE CYCLE ────────────────────────────────────────
+function startBadge(){
+  if(badgeTimer)clearInterval(badgeTimer);
+  const arr={
+    en:[['New','new'],['In review','pend'],['Validated','ok'],['Approved','ok']],
+    es:[['Nueva','new'],['En revisión','pend'],['Validada','ok'],['Aprobada','ok']]
+  };
+  let i=0;
+  badgeTimer=setInterval(()=>{
+    const b=document.getElementById('rb');
+    if(!b)return;
+    i=(i+1)%4;
+    b.className='dbadge '+arr[lang][i][1];
+    b.textContent=arr[lang][i][0];
+  },2600);
+}
+
+// ── LANG ──────────────────────────────────────────────
+function setLang(l){
+  if(l===lang)return;
+  lang=l;
+  const s=cur;
+  render();
+  setTimeout(()=>goS(s),60);
+}
+
+function getLang(){
+  try{
+    const p=new URLSearchParams(window.location.search);
+    const l=p.get('lang');
+    return l==='es'?'es':'en';
+  }catch(e){return'en';}
+}
+
+// ── BOOT ──────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('solid',window.scrollY>40);
+},{ passive:true });
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();goS(cur+1);}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();goS(cur-1);}
+});
+
+render();
+</script>
+</body>
+</html>
